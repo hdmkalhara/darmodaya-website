@@ -2,10 +2,10 @@ const root = document.documentElement;
 const languageButton = document.querySelector(".language");
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#navigation");
-const localizedImages = [...document.querySelectorAll("[data-alt-si]")];
+const gallery = document.querySelector("#gallery");
 const mobile = window.matchMedia("(max-width: 730px)");
-const filters = [...document.querySelectorAll("[data-filter]")];
-const photos = [...document.querySelectorAll(".gallery-grid figure")];
+const filterBar = gallery.querySelector(".filters");
+const galleryGrid = gallery.querySelector(".gallery-grid");
 const status = document.querySelector("#gallery-status");
 const lightbox = document.querySelector(".lightbox");
 const lightboxImage = lightbox.querySelector("img");
@@ -27,7 +27,7 @@ const labels = {
   }
 };
 
-for (const image of localizedImages) image.dataset.altEn = image.alt;
+for (const image of document.querySelectorAll("[data-alt-si]")) image.dataset.altEn = image.alt;
 
 let photoIndex = 0;
 let opener;
@@ -41,12 +41,16 @@ try {
 function setLanguage(value) {
   language = value;
   root.lang = value;
+  const albumFilter = document.querySelector("#album-filter");
+  if (albumFilter) {
+    for (const option of albumFilter.options) option.textContent = option.dataset[value];
+  }
   const text = labels[value];
   languageButton.setAttribute("aria-label", text.language);
   navigation.setAttribute("aria-label", text.navigation);
   document.querySelector("#shortcuts").setAttribute("aria-label", text.shortcuts);
-  for (const image of localizedImages) image.alt = value === "si" ? image.dataset.altSi : image.dataset.altEn;
-  filters[0].parentElement.setAttribute("aria-label", text.filters);
+  for (const image of document.querySelectorAll("[data-alt-si]")) image.alt = value === "si" ? image.dataset.altSi : image.dataset.altEn;
+  filterBar.setAttribute("aria-label", text.filters);
   for (const button of lightbox.querySelectorAll("button")) {
     button.setAttribute("aria-label", text[button.dataset.photo]);
   }
@@ -63,7 +67,7 @@ function updateMenu() {
 }
 
 function visiblePhotos() {
-  return photos.filter((photo) => !photo.hidden);
+  return [...galleryGrid.querySelectorAll("figure:not([hidden])")];
 }
 
 function showPhoto(index) {
@@ -109,26 +113,45 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-filters[0].parentElement.hidden = false;
-for (const filter of filters) {
-  filter.addEventListener("click", () => {
-    const category = filter.dataset.filter;
-    for (const button of filters) button.setAttribute("aria-pressed", String(button === filter));
-    for (const photo of photos) photo.hidden = category !== "all" && category !== photo.dataset.category;
-    status.textContent = labels[language].status(visiblePhotos().length);
-  });
+let selectedAlbum = "";
+function filterGallery() {
+  const category = filterBar.querySelector('[aria-pressed="true"]').dataset.filter;
+  for (const photo of galleryGrid.querySelectorAll("figure")) {
+    photo.hidden = (category !== "all" && category !== photo.dataset.category) ||
+      (selectedAlbum !== "" && selectedAlbum !== photo.dataset.album);
+  }
+  status.textContent = labels[language].status(visiblePhotos().length);
 }
 
-if (typeof lightbox.showModal === "function") {
-  for (const photo of photos) {
-    photo.querySelector("a").addEventListener("click", (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      opener = event.currentTarget;
-      showPhoto(visiblePhotos().indexOf(photo));
-      lightbox.showModal();
-    });
+filterBar.hidden = false;
+filterBar.addEventListener("click", (event) => {
+  const filter = event.target.closest("[data-filter]");
+  if (!filter) return;
+  for (const button of filterBar.querySelectorAll("[data-filter]")) {
+    button.setAttribute("aria-pressed", String(button === filter));
   }
+  filterGallery();
+});
+gallery.addEventListener("change", (event) => {
+  if (event.target.id !== "album-filter") return;
+  selectedAlbum = event.target.value;
+  filterGallery();
+});
+gallery.addEventListener("content-updated", () => {
+  selectedAlbum = "";
+  setLanguage(language);
+  filterGallery();
+});
+
+if (typeof lightbox.showModal === "function") {
+  galleryGrid.addEventListener("click", (event) => {
+    const link = event.target.closest("figure a");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    opener = link;
+    showPhoto(visiblePhotos().indexOf(link.closest("figure")));
+    lightbox.showModal();
+  });
 
   lightbox.addEventListener("click", (event) => {
     const action = event.target.closest("button")?.dataset.photo;

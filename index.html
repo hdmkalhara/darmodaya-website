@@ -13,6 +13,7 @@
   <link rel="icon" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css">
   <script src="scripts.js" defer></script>
+  <script src="content.js" defer></script>
   <title>Sri Darmodaya Daham Pasala | Maha Uduwa, Horana</title>
 </head>
 <body>
@@ -32,6 +33,7 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden><span lang="en">Menu</span><span lang="si">මෙනුව</span> <span aria-hidden="true">☰</span></button>
       <nav id="navigation" aria-label="Main navigation">
         <a href="#about"><span lang="en">About</span><span lang="si">අප ගැන</span></a>
+        <a href="#teachers"><span lang="en">Teachers</span><span lang="si">ගුරු මණ්ඩලය</span></a>
         <a href="#notices"><span lang="en">Notices</span><span lang="si">නිවේදන</span></a>
         <a href="#gallery"><span lang="en">Gallery</span><span lang="si">ඡායාරූප</span></a>
         <a class="nav-contact" href="#contact"><span lang="en">Contact</span><span lang="si">සම්බන්ධ වන්න</span> <span class="arrow-up-right" aria-hidden="true"></span></a>
@@ -82,11 +84,12 @@
     <section class="learning" id="teachers" aria-labelledby="teachers-title">
       <div class="wrap learning-inner">
         <div>
-          <h2 id="teachers-title"><span lang="en">Teachers &amp; classes</span><span lang="si">ගුරු මණ්ඩලය සහ පන්ති</span></h2>
+          <h2 id="teachers-title"><span lang="en">Teachers &amp; staff</span><span lang="si">ගුරු මණ්ඩලය සහ කාර්ය මණ්ඩලය</span></h2>
           <p><span lang="en">Have a question for a teacher or need to find the right class? Contact the school for class times and guidance.</span><span lang="si">ගුරුවරයෙකුගෙන් විමසීමට හෝ සුදුසු පන්තිය සොයා ගැනීමට අවශ්‍යද? පන්ති වේලාවන් සහ මඟපෙන්වීම සඳහා පාසල අමතන්න.</span></p>
         </div>
         <a class="button secondary" href="#contact"><span lang="en">Contact the school</span><span lang="si">පාසල අමතන්න</span><span class="arrow-up-right" aria-hidden="true"></span></a>
       </div>
+      <div class="wrap" id="staff-list"></div>
     </section>
 
     <section class="section tinted" id="notices" aria-labelledby="notices-title">
@@ -122,6 +125,7 @@
         <button type="button" data-filter="temple" aria-pressed="false"><span lang="en">Temple &amp; observances</span><span lang="si">විහාරස්ථානය සහ වතාවත්</span></button>
         <button type="button" data-filter="school" aria-pressed="false"><span lang="en">School activities</span><span lang="si">පාසල් ක්‍රියාකාරකම්</span></button>
       </div>
+      <div id="album-list"></div>
       <p class="sr-only" id="gallery-status" aria-live="polite"></p>
       <div class="gallery-grid">
         <figure data-category="temple"><a href="assets/photos/stupa.webp"><img src="assets/photos/stupa.webp" alt="White stupa under a sunset sky" data-alt-si="හිරු බැස යන අහස යට සුදු චෛත්‍යය" class="stupa-thumb" width="1087" height="1450" loading="lazy"></a><figcaption><span lang="en">The stupa at dusk</span><span lang="si">සැඳෑ අහස යට චෛත්‍යය</span></figcaption></figure>
@@ -155,7 +159,10 @@
           <details><summary><span lang="en">What should I bring?</span><span lang="si">රැගෙන ආ යුත්තේ මොනවාද?</span></summary><p><span lang="en">Ask the school to confirm the documents, clothing and books needed for your first visit.</span><span lang="si">පළමු පැමිණීම සඳහා අවශ්‍ය ලේඛන, ඇඳුම් සහ පොත් පිළිබඳව පාසලෙන් විමසන්න.</span></p></details>
         </div>
       </div>
+      <div class="wrap" id="class-schedules"></div>
     </section>
+
+    <section id="resources" class="section wrap" hidden></section>
 
     <section class="section wrap contact" id="contact" aria-labelledby="contact-title">
       <div>
@@ -174,6 +181,7 @@
   <footer>
     <div class="wrap footer-inner">
       <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true"></span><span><strong class="brand-sinhala" lang="si">ශ්‍රී ධර්මෝදය දහම් පාසල</strong><small>Sri Darmodaya Daham Pasala</small></span></a>
+      <a class="back-top" href="https://app.pagescms.org/"><span lang="en">Staff login</span><span lang="si">කාර්ය මණ්ඩල පිවිසුම</span></a>
       <a class="back-top" href="#top"><span lang="en">Back to top</span><span lang="si">ඉහළට යන්න</span> ↑</a>
     </div>
   </footer>

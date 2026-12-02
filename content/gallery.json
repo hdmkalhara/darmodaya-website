@@ -1,0 +1,97 @@
+{
+  "albums": [
+    {
+      "title": {
+        "en": "School photo collection",
+        "si": "පාසල් ඡායාරූප එකතුව"
+      },
+      "status": "published",
+      "photos": [
+        {
+          "image": "/assets/photos/stupa.webp",
+          "category": "temple",
+          "caption": {
+            "en": "The stupa at dusk",
+            "si": "සැඳෑ අහස යට චෛත්‍යය"
+          },
+          "alt": {
+            "en": "White stupa under a sunset sky",
+            "si": "හිරු බැස යන අහස යට සුදු චෛත්‍යය"
+          },
+          "featured": false,
+          "approved": true
+        },
+        {
+          "image": "/assets/photos/traditional-dance.webp",
+          "category": "school",
+          "caption": {
+            "en": "Traditional dance team",
+            "si": "සාම්ප්‍රදායික නර්තන කණ්ඩායම"
+          },
+          "alt": {
+            "en": "Dancers in traditional costumes with drums",
+            "si": "සාම්ප්‍රදායික ඇඳුමින් සැරසුණු නර්තන ශිල්පීන් සහ බෙර"
+          },
+          "featured": false,
+          "approved": true
+        },
+        {
+          "image": "/assets/photos/flag-procession.webp",
+          "category": "temple",
+          "caption": {
+            "en": "Flag procession",
+            "si": "කොඩි පෙරහැර"
+          },
+          "alt": {
+            "en": "Buddhist flags carried in an evening procession",
+            "si": "සැඳෑ පෙරහැරේ රැගෙන යන බෞද්ධ කොඩි"
+          },
+          "featured": false,
+          "approved": true
+        },
+        {
+          "image": "/assets/photos/school-gathering.webp",
+          "category": "school",
+          "caption": {
+            "en": "A school gathering",
+            "si": "පාසල් එකමුතුවක්"
+          },
+          "alt": {
+            "en": "School group gathered in white clothing at the temple",
+            "si": "සුදු ඇඳුමින් සැරසී විහාරස්ථානයේ එක්රැස් වූ පාසල් කණ්ඩායම"
+          },
+          "featured": false,
+          "approved": true
+        },
+        {
+          "image": "/assets/photos/community-welcome.webp",
+          "category": "temple",
+          "caption": {
+            "en": "Community welcome",
+            "si": "ප්‍රජා පිළිගැනීම"
+          },
+          "alt": {
+            "en": "School community gathered under Buddhist flags at the roadside",
+            "si": "මාර්ගය අසල බෞද්ධ කොඩි යට එක්රැස් වූ පාසල් ප්‍රජාව"
+          },
+          "featured": false,
+          "approved": true
+        },
+        {
+          "image": "/assets/photos/evening-programme.webp",
+          "category": "school",
+          "caption": {
+            "en": "Evening programme",
+            "si": "සන්ධ්‍යා වැඩසටහන"
+          },
+          "alt": {
+            "en": "Children seated together during an evening programme",
+            "si": "සන්ධ්‍යා වැඩසටහනකදී එක්ව අසුන් ගෙන සිටින දරුවන්"
+          },
+          "featured": false,
+          "approved": true
+        }
+      ]
+    }
+  ]
+}

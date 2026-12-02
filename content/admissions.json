@@ -1,0 +1,39 @@
+{
+  "introduction": {
+    "en": "Call or email the school to ask about admissions or arrange your first visit.",
+    "si": "ඇතුළත් වීම ගැන විමසීමට හෝ පළමු පැමිණීම සැලසුම් කිරීමට පාසලට අමතන්න. නැතහොත් විද්‍යුත් තැපෑලෙන් විමසන්න."
+  },
+  "timetables": [],
+  "faq": [
+    {
+      "question": {
+        "en": "Which grade should I ask about?",
+        "si": "විමසිය යුත්තේ කුමන ශ්‍රේණිය ගැනද?"
+      },
+      "answer": {
+        "en": "Tell the school your child’s age or current school grade when you speak with the staff. They can guide you to the appropriate Dhamma class.",
+        "si": "පාසල සමඟ කතා කරන විට දරුවාගේ වයස හෝ දැනට ඉගෙන ගන්නා පාසල් ශ්‍රේණිය සඳහන් කරන්න. සුදුසු දහම් පාසල් ශ්‍රේණිය තෝරා ගැනීමට ඔවුන් මඟ පෙන්වනු ඇත."
+      }
+    },
+    {
+      "question": {
+        "en": "When are classes held?",
+        "si": "පන්ති පැවැත්වෙන්නේ කවදාද?"
+      },
+      "answer": {
+        "en": "Please call to confirm the current timetable and when to arrive.",
+        "si": "වත්මන් කාලසටහන සහ පැමිණිය යුතු වේලාව තහවුරු කර ගැනීමට පාසලට අමතන්න."
+      }
+    },
+    {
+      "question": {
+        "en": "What should I bring?",
+        "si": "රැගෙන ආ යුත්තේ මොනවාද?"
+      },
+      "answer": {
+        "en": "Ask the school to confirm the documents, clothing and books needed for your first visit.",
+        "si": "පළමු පැමිණීම සඳහා අවශ්‍ය ලේඛන, ඇඳුම් සහ පොත් පිළිබඳව පාසලෙන් විමසන්න."
+      }
+    }
+  ]
+}

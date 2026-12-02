@@ -6,14 +6,18 @@ The site uses static HTML, CSS, JavaScript, and local assets. There is no build 
 
 ## Update school information
 
-Edit `index.html` in GitHub. The two versions of each translated sentence are marked `lang="en"` and `lang="si"`.
-
-- **Notices** — in the section with `id="notices"`, copy a notice card and update its heading, description, and link in both languages. Use `<time datetime="YYYY-MM-DD">` when adding a confirmed date. Remove expired notices.
-- **Admissions and contact** — update the phone links, email links, and the displayed contact details together when they change. Add a confirmed class timetable to the admissions section when available.
-- **Gallery** — add approved photos under `assets/photos/`, then copy a gallery figure in `index.html` and update its image, dimensions, descriptions, and bilingual captions. Set its category to `school` or `temple`. Use photos with publication permission and remove image metadata before uploading.
-
-GitHub repository collaborators can edit content through GitHub's editor. The site publishes from the root of `main` via GitHub Pages. The standard `github.io` address is included with free public-repository hosting.
+Use the dashboard described below for routine changes. The website owner can also edit the repository directly.
 
 To preview locally, run `python3 -m http.server 8000` in this directory and open `http://localhost:8000/`.
 
 The third-party typefaces and their licensing terms are in `assets/fonts/`.
+
+## Pages CMS
+
+Routine edits use the [Pages CMS dashboard](https://app.pagescms.org/). The public site reads JSON from `content/` served by GitHub Pages. The forms and allowed media libraries are defined in `.pages.yml`. Existing homepage copy and photos in `index.html` provide initial fallbacks. External editable links are limited to HTTPS, and rich text is rebuilt from allowed elements without author-supplied attributes other than safe links.
+
+- [Administrator setup, permissions, recovery and costs](guides/administrator.md)
+- [Teacher and editor guide](guides/teacher.md)
+- [ගුරුවරුන් සඳහා සිංහල මාර්ගෝපදේශය](guides/sinhala.md)
+
+GitHub Pages publishes the root of `main`. Preview changes using the local HTTP server above. For a major update, use a branch and open a pull request. Keep current addresses and contact details synchronized with the built-in copy when adjusting the fallback. Set publication, expiry and event dates using Sri Lanka time. Keep only publication-ready data in the public repository.
