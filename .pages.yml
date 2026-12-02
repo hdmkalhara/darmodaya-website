@@ -1,0 +1,727 @@
+media:
+- name: photos
+  label: Approved photos / ඡායාරූප
+  input: assets/photos
+  output: /assets/photos
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+- name: documents
+  label: Public PDFs / පොදු ලේඛන
+  input: assets/documents
+  output: /assets/documents
+  extensions:
+  - pdf
+content:
+- name: school
+  label: School / පාසල
+  type: file
+  path: content/school.json
+  fields:
+  - name: intro
+    label: Homepage introduction
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: rich-text
+      options: &id001
+        format: html
+        switcher: false
+        media: false
+    - name: si
+      label: සිංහල
+      type: rich-text
+      options: *id001
+  - name: about
+    label: About the school
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: rich-text
+      options: &id002
+        format: html
+        switcher: false
+        media: false
+    - name: si
+      label: සිංහල
+      type: rich-text
+      options: *id002
+  - name: history
+    label: School history
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: rich-text
+      options: &id003
+        format: html
+        switcher: false
+        media: false
+    - name: si
+      label: සිංහල
+      type: rich-text
+      options: *id003
+  - name: vision
+    label: Vision
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: rich-text
+      options: &id004
+        format: html
+        switcher: false
+        media: false
+    - name: si
+      label: සිංහල
+      type: rich-text
+      options: *id004
+  - name: mission
+    label: Mission
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: rich-text
+      options: &id005
+        format: html
+        switcher: false
+        media: false
+    - name: si
+      label: සිංහල
+      type: rich-text
+      options: *id005
+  - name: objectives
+    label: Objectives
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: rich-text
+      options: &id006
+        format: html
+        switcher: false
+        media: false
+    - name: si
+      label: සිංහල
+      type: rich-text
+      options: *id006
+  - name: programmes
+    label: Programmes
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: rich-text
+      options: &id007
+        format: html
+        switcher: false
+        media: false
+    - name: si
+      label: සිංහල
+      type: rich-text
+      options: *id007
+- name: admissions
+  label: Admissions & timetable / ඇතුළත් වීම හා කාලසටහන
+  type: file
+  path: content/admissions.json
+  fields:
+  - name: introduction
+    label: Admissions information
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: rich-text
+      options: &id008
+        format: html
+        switcher: false
+        media: false
+    - name: si
+      label: සිංහල
+      type: rich-text
+      options: *id008
+  - name: timetables
+    label: Class schedules
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Grade or class
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+        required: true
+      - name: si
+        label: සිංහල
+        type: string
+    - name: body
+      label: Schedule
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: rich-text
+        options: &id009
+          format: html
+          switcher: false
+          media: false
+      - name: si
+        label: සිංහල
+        type: rich-text
+        options: *id009
+    - name: attachment
+      label: PDF attachment / ඇමුණුම
+      type: file
+      options:
+        media: documents
+  - name: faq
+    label: Frequently asked questions
+    type: object
+    list: true
+    fields:
+    - name: question
+      label: Question
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+        required: true
+      - name: si
+        label: සිංහල
+        type: string
+    - name: answer
+      label: Answer
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: rich-text
+        options: &id010
+          format: html
+          switcher: false
+          media: false
+      - name: si
+        label: සිංහල
+        type: rich-text
+        options: *id010
+- name: contact
+  label: Contact / සම්බන්ධතා
+  type: file
+  path: content/contact.json
+  fields:
+  - name: address
+    label: School address
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: text
+    - name: si
+      label: සිංහල
+      type: text
+  - name: phone
+    label: Public school telephone
+    type: string
+  - name: email
+    label: Public school email
+    type: string
+  - name: directions
+    label: Directions URL
+    type: string
+  - name: facebook
+    label: Facebook video URL
+    type: string
+  - name: social
+    label: Social links
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Link label
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+        required: true
+      - name: si
+        label: සිංහල
+        type: string
+    - name: link
+      label: HTTPS URL
+      type: string
+      required: true
+- name: staff
+  label: Teachers & staff / ගුරු මණ්ඩලය
+  type: file
+  path: content/staff.json
+  fields:
+  - name: profiles
+    label: Profiles
+    type: object
+    list: true
+    fields:
+    - name: name
+      label: Full name
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+        required: true
+      - name: si
+        label: සිංහල
+        type: string
+    - name: group
+      label: Staff group
+      type: select
+      options:
+        values:
+        - value: religious
+          label: Religious leadership
+        - value: principal
+          label: Principal / Head Teacher
+        - value: deputy
+          label: Deputy Principal
+        - value: teacher
+          label: Teaching staff
+        - value: admin
+          label: Administrative staff
+        - value: official
+          label: Other officials
+      default: teacher
+    - name: designation
+      label: Designation
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+      - name: si
+        label: සිංහල
+        type: string
+    - name: image
+      label: Image / ඡායාරූපය
+      type: image
+      options:
+        media: photos
+    - name: qualifications
+      label: Qualifications
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: text
+      - name: si
+        label: සිංහල
+        type: text
+    - name: subjects
+      label: Assigned grades or subjects
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+      - name: si
+        label: සිංහල
+        type: string
+    - name: bio
+      label: Biography
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: rich-text
+        options: &id011
+          format: html
+          switcher: false
+          media: false
+      - name: si
+        label: සිංහල
+        type: rich-text
+        options: *id011
+    - name: years
+      label: Years of service or experience
+      type: number
+    - name: responsibilities
+      label: Responsibilities
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: text
+      - name: si
+        label: සිංහල
+        type: text
+    - name: email
+      label: Approved professional email
+      type: string
+    - name: phone
+      label: Approved professional phone
+      type: string
+    - name: order
+      label: Display order / පෙන්වන අනුපිළිවෙළ
+      type: number
+      default: 0
+    - name: status
+      label: Visibility / දෘශ්‍යතාව
+      type: select
+      options:
+        values:
+        - value: hidden
+          label: Hidden / සඟවන්න
+        - value: published
+          label: Published / පළ කරන්න
+      default: hidden
+- name: updates
+  label: Notices & events / නිවේදන හා වැඩසටහන්
+  type: file
+  path: content/updates.json
+  fields:
+  - name: entries
+    label: Notices, news and events
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Title
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+        required: true
+      - name: si
+        label: සිංහල
+        type: string
+    - name: kind
+      label: Type
+      type: select
+      options:
+        values:
+        - value: notice
+          label: Announcement
+        - value: news
+          label: News
+        - value: event
+          label: Event
+      default: notice
+    - name: body
+      label: Description
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: rich-text
+        options: &id012
+          format: html
+          switcher: false
+          media: false
+      - name: si
+        label: සිංහල
+        type: rich-text
+        options: *id012
+    - name: category
+      label: Category
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+      - name: si
+        label: සිංහල
+        type: string
+    - name: location
+      label: Location
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+      - name: si
+        label: සිංහල
+        type: string
+    - name: publication
+      label: Publication date
+      type: date
+      default: ''
+    - name: event
+      label: Event date and time (Sri Lanka)
+      type: date
+      default: ''
+      options:
+        time: true
+        format: yyyy-MM-dd'T'HH:mm
+    - name: expires
+      label: Last visible date (Sri Lanka)
+      type: date
+      default: ''
+    - name: image
+      label: Image / ඡායාරූපය
+      type: image
+      options:
+        media: photos
+    - name: attachment
+      label: PDF attachment / ඇමුණුම
+      type: file
+      options:
+        media: documents
+    - name: link
+      label: 'External HTTPS link or #admissions'
+      type: string
+    - name: link_label
+      label: Link label
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+      - name: si
+        label: සිංහල
+        type: string
+    - name: reference_contact
+      label: Link to school telephone
+      type: boolean
+    - name: priority
+      label: Priority
+      type: select
+      options:
+        values:
+        - value: high
+          label: High
+        - value: normal
+          label: Normal
+        - value: low
+          label: Low
+      default: normal
+    - name: featured
+      label: Pin to top / ප්‍රමුඛව පෙන්වන්න
+      type: boolean
+    - name: status
+      label: Visibility / දෘශ්‍යතාව
+      type: select
+      options:
+        values:
+        - value: hidden
+          label: Hidden / සඟවන්න
+        - value: published
+          label: Published / පළ කරන්න
+      default: hidden
+- name: gallery
+  label: Photo albums / ඡායාරූප ඇල්බම
+  type: file
+  path: content/gallery.json
+  fields:
+  - name: albums
+    label: Albums
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Album title
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+        required: true
+      - name: si
+        label: සිංහල
+        type: string
+    - name: description
+      label: Album description
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: text
+      - name: si
+        label: සිංහල
+        type: text
+    - name: date
+      label: Event date
+      type: date
+      default: ''
+    - name: category
+      label: Default category
+      type: select
+      options:
+        values:
+        - value: school
+          label: Dhamma school activities
+        - value: temple
+          label: Religious ceremonies
+        - value: vesak
+          label: Vesak
+        - value: poson
+          label: Poson
+        - value: meditation
+          label: Meditation
+        - value: education
+          label: Educational activities
+        - value: culture
+          label: Cultural programmes
+        - value: competition
+          label: Competitions and achievements
+        - value: special
+          label: Special events
+        - value: community
+          label: Community service
+    - name: cover
+      label: Album cover
+      type: image
+      options:
+        media: photos
+    - name: order
+      label: Display order / පෙන්වන අනුපිළිවෙළ
+      type: number
+      default: 0
+    - name: status
+      label: Visibility / දෘශ්‍යතාව
+      type: select
+      options:
+        values:
+        - value: hidden
+          label: Hidden / සඟවන්න
+        - value: published
+          label: Published / පළ කරන්න
+      default: hidden
+    - name: photos
+      label: Photographs (drag to reorder)
+      type: object
+      list: true
+      fields:
+      - name: image
+        label: Image / ඡායාරූපය
+        type: image
+        options:
+          media: photos
+        required: true
+      - name: caption
+        label: Caption
+        type: object
+        fields:
+        - name: en
+          label: English
+          type: string
+        - name: si
+          label: සිංහල
+          type: string
+      - name: alt
+        label: Image description
+        type: object
+        fields:
+        - name: en
+          label: English
+          type: string
+        - name: si
+          label: සිංහල
+          type: string
+      - name: category
+        label: Category override
+        type: select
+        options:
+          values:
+          - value: school
+            label: Dhamma school activities
+          - value: temple
+            label: Religious ceremonies
+          - value: vesak
+            label: Vesak
+          - value: poson
+            label: Poson
+          - value: meditation
+            label: Meditation
+          - value: education
+            label: Educational activities
+          - value: culture
+            label: Cultural programmes
+          - value: competition
+            label: Competitions and achievements
+          - value: special
+            label: Special events
+          - value: community
+            label: Community service
+      - name: featured
+        label: Featured photograph
+        type: boolean
+      - name: approved
+        label: Approved for public use (required for new photos)
+        type: boolean
+        default: false
+- name: resources
+  label: Achievements & documents / ජයග්‍රහණ හා ලේඛන
+  type: file
+  path: content/resources.json
+  fields:
+  - name: entries
+    label: Public resources
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Title
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+        required: true
+      - name: si
+        label: සිංහල
+        type: string
+    - name: kind
+      label: Type
+      type: select
+      options:
+        values:
+        - value: achievement
+          label: Achievement
+        - value: document
+          label: Document
+      default: document
+    - name: body
+      label: Description
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: rich-text
+        options: &id013
+          format: html
+          switcher: false
+          media: false
+      - name: si
+        label: සිංහල
+        type: rich-text
+        options: *id013
+    - name: date
+      label: Date
+      type: date
+      default: ''
+    - name: attachment
+      label: PDF attachment / ඇමුණුම
+      type: file
+      options:
+        media: documents
+    - name: link
+      label: External HTTPS link
+      type: string
+    - name: status
+      label: Visibility / දෘශ්‍යතාව
+      type: select
+      options:
+        values:
+        - value: hidden
+          label: Hidden / සඟවන්න
+        - value: published
+          label: Published / පළ කරන්න
+      default: hidden

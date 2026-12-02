@@ -1,0 +1,52 @@
+{
+  "entries": [
+    {
+      "status": "published",
+      "kind": "notice",
+      "category": {
+        "en": "School calendar",
+        "si": "පාසල් දින දර්ශනය"
+      },
+      "title": {
+        "en": "Upcoming dates",
+        "si": "ඉදිරි දිනයන්"
+      },
+      "body": {
+        "en": "Upcoming dates will be posted here once confirmed. Call the school to ask about the next class or programme.",
+        "si": "තහවුරු කළ පසු ඉදිරි දිනයන් මෙහි පළ කෙරේ. මීළඟ පන්තිය හෝ වැඩසටහන ගැන දැනගැනීමට පාසලට අමතන්න."
+      },
+      "link": "tel:+94342264140",
+      "link_label": {
+        "en": "Call the school",
+        "si": "පාසලට අමතන්න"
+      },
+      "priority": "normal",
+      "featured": false,
+      "reference_contact": true
+    },
+    {
+      "status": "published",
+      "kind": "notice",
+      "category": {
+        "en": "New families",
+        "si": "නවක සිසුන්ගේ පවුල්"
+      },
+      "title": {
+        "en": "Admissions enquiries",
+        "si": "ඇතුළත් වීම පිළිබඳ විමසීම්"
+      },
+      "body": {
+        "en": "Contact the school for current grade availability, class times and what to bring when you visit.",
+        "si": "පවතින ශ්‍රේණි, පන්ති වේලාවන් සහ පැමිණීමේදී රැගෙන ආ යුතු දේ පිළිබඳව පාසලෙන් විමසන්න."
+      },
+      "link": "#admissions",
+      "link_label": {
+        "en": "How to enquire",
+        "si": "විමසන ආකාරය"
+      },
+      "priority": "normal",
+      "featured": false,
+      "reference_contact": false
+    }
+  ]
+}
