@@ -60,7 +60,41 @@ figure, h1, h2, h3, p { margin: 0; }
   border-radius: 50%;
   color: var(--wine);
   background: #f6e6d0;
-  font: 32px/1 Georgia, serif;
+}
+.brand-icon::before {
+  content: "";
+  width: 57%;
+  aspect-ratio: 1;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, currentColor 0 12%, transparent 15%),
+    repeating-conic-gradient(from -5deg, currentColor 0deg 10deg, transparent 10deg 45deg);
+}
+.arrow-up-right {
+  position: relative;
+  display: inline-block;
+  width: .7em;
+  height: .7em;
+  flex: 0 0 auto;
+}
+.arrow-up-right::before, .arrow-up-right::after {
+  position: absolute;
+  content: "";
+}
+.arrow-up-right::before {
+  inset: 0 0 auto auto;
+  width: .52em;
+  height: .52em;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+}
+.arrow-up-right::after {
+  top: 47%;
+  left: 0;
+  width: 110%;
+  border-top: 1.5px solid;
+  transform: rotate(-45deg);
 }
 .brand-sinhala { display: block; font: 700 .93rem/1.5 "Noto Serif Sinhala", serif; }
 .brand small { display: block; color: var(--muted); font: .74rem/1.55 var(--body); }
@@ -73,7 +107,7 @@ nav a:hover, .text-link:hover { text-decoration: underline; text-underline-offse
 
 .hero { position: relative; background: var(--wine-dark); color: #fff6e9; isolation: isolate; }
 .hero-media { position: absolute; inset: 0 0 0 46%; z-index: -1; overflow: hidden; }
-.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 49%; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
 .hero-media::after { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg, var(--wine-dark), #331c1970 23%, transparent 49%), linear-gradient(0deg, #26141299 0%, transparent 34%); }
 .hero-inner { position: relative; min-height: 555px; display: flex; align-items: center; padding-block: 65px 78px; }
 .hero-copy { max-width: 575px; width: 55%; }
@@ -180,7 +214,7 @@ footer .brand small { color: #e6cbb6; }
   .section { padding-block: 54px; }
   .header-inner { min-height: 68px; flex-wrap: wrap; gap: 4px; }
   .brand { gap: 8px; }
-  .brand-icon { width: 36px; height: 36px; font-size: 25px; }
+  .brand-icon { width: 36px; height: 36px; }
   .brand-sinhala { font-size: .79rem; }
   .brand small { font-size: .65rem; }
   nav { width: 100%; gap: 9px 17px; padding-block: 4px 12px; }
