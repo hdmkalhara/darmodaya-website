@@ -1,0 +1,15 @@
+{
+  "name": "darmodaya-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build/site.mjs",
+    "test": "node --test build/site.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}
