@@ -1,19 +1,14 @@
 {
+  "search_description": {
+    "en": "Sri Darmodaya Daham Pasala is a Buddhist Dhamma school at Siri Sunandaramaya, Maha Uduwa, Horana. Find admissions, school notices, events and contact details.",
+    "si": "මහ උඩුව, හොරණ සිරි සුනන්දාරාමයේ ශ්‍රී ධර්මෝදය දහම් පාසල. ඇතුළත් වීම, නිවේදන, වැඩසටහන් සහ සම්බන්ධතා විස්තර බලන්න."
+  },
   "intro": {
-    "en": "A Dhamma school in Maha Uduwa, Horana, where children learn Buddhist teachings and practise kindness, mindfulness and respect.",
-    "si": "බුදු දහම ඉගෙන ගනිමින් කරුණාව, සිහිය සහ ගෞරවය ජීවිතයට එක් කරගන්නා මහ උඩුව, හොරණ දහම් පාසලකි."
+    "en": "<p>Nurturing a generation enriched with Buddhist wisdom, compassion and moral values through Dhamma education.</p>",
+    "si": "<p>දහම් අධ්‍යාපනය තුළින් බෞද්ධ ප්‍රඥාවෙන්, කරුණාවෙන් හා සාරධර්මවලින් පිරිපුන් පරපුරක් බිහි කිරීම.</p>"
   },
   "about": {
     "en": "Sri Darmodaya Daham Pasala helps children bring Buddhist teachings into their everyday lives. Our school community comes together for Dhamma learning, religious observances and cultural activities.",
     "si": "ශ්‍රී ධර්මෝදය දහම් පාසල දරුවන්ට බුදු දහම එදිනෙදා ජීවිතයට එක් කරගැනීමට මඟ පෙන්වයි. දහම් අධ්‍යාපනය, ආගමික වතාවත් සහ සංස්කෘතික වැඩසටහන් සඳහා අපේ පාසල් ප්‍රජාව එක්වේ."
-  },
-  "history": {},
-  "vision": {},
-  "mission": {},
-  "objectives": {},
-  "programmes": {},
-  "search_description": {
-    "en": "Sri Darmodaya Daham Pasala is a Buddhist Dhamma school at Siri Sunandaramaya, Maha Uduwa, Horana. Find admissions, school notices, events and contact details.",
-    "si": "මහ උඩුව, හොරණ සිරි සුනන්දාරාමයේ ශ්‍රී ධර්මෝදය දහම් පාසල. ඇතුළත් වීම, නිවේදන, වැඩසටහන් සහ සම්බන්ධතා විස්තර බලන්න."
   }
 }
