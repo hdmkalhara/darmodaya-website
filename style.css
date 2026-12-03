@@ -297,3 +297,7 @@ html[lang="si"] .editable-copy[lang="en"] { display: none; }
 .album-preview .card img { width: min(100%, 420px); border-radius: 4px; aspect-ratio: 2 / 1; object-fit: cover; margin-bottom: 12px; }
 .featured-photo { border-color: #bf9e78 !important; }
 .image-unavailable { background: var(--cream); object-fit: contain; }
+
+a.language { text-decoration: none; }
+a.language:hover { text-decoration: underline; text-underline-offset: .2em; }
+.temple-location { color: var(--wine); font-weight: 650; margin-bottom: 4px; }

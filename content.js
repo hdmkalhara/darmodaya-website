@@ -325,17 +325,15 @@
       const chooser = heading("label", label("Photo album", "ඡායාරූප ඇල්බමය"));
       chooser.htmlFor = select.id;
       chooser.append(select);
-      const preview = node("div", "album-preview");
-      function showAlbum() {
-        const album = select.value === "" ? null : albums[Number(select.value)];
-        preview.replaceChildren();
-        if (!album) return;
+      const previews = albums.map((album, index) => {
         const cover = album.photos.find((item) => photoPath(item.image) === photoPath(album.cover));
-        const image = cover && photo(photoPath(cover.image), cover.alt);
-        preview.append(node("article", "card", image, heading("h3", album.title), time(album.date), plain(album.description)));
-      }
-      select.addEventListener("change", showAlbum);
-      albumList.replaceChildren(chooser, preview);
+        const image = cover && photo(photoPath(cover.image), hasText(cover.alt) ? cover.alt : album.title);
+        const card = node("article", "card", image, heading("h3", album.title), time(album.date), plain(album.description));
+        card.dataset.albumPreview = index;
+        card.hidden = true;
+        return card;
+      });
+      albumList.replaceChildren(chooser, node("div", "album-preview", ...previews));
     }
     $("#gallery").dispatchEvent(new Event("content-updated"));
   }
@@ -357,7 +355,7 @@
     updates: renderUpdates, gallery: renderGallery, resources: renderResources
   };
   const content = {};
-  Promise.all(Object.keys(renderers).map(async (key) => {
+  const rendering = Promise.all(Object.keys(renderers).map(async (key) => {
     try {
       const response = await fetch(`content/${key}.json`);
       if (response.ok) content[key] = await response.json();
@@ -374,4 +372,5 @@
       }
     }
   });
+  if (document.documentElement.hasAttribute("data-prerender")) window.schoolContentReady = rendering;
 })();

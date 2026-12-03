@@ -21,3 +21,9 @@ Routine edits use the [Pages CMS dashboard](https://app.pagescms.org/). The publ
 - [ගුරුවරුන් සඳහා සිංහල මාර්ගෝපදේශය](guides/sinhala.md)
 
 GitHub Pages publishes the root of `main`. Preview changes using the local HTTP server above. For a major update, use a branch and open a pull request. Keep current addresses and contact details synchronized with the built-in copy when adjusting the fallback. Set publication, expiry and event dates using Sri Lanka time. Keep only publication-ready data in the public repository.
+
+## Search visibility and deployment
+
+The Pages workflow builds two public language pages from the current Pages CMS content. To preview the deployment, run `npm ci`, `npm test`, and `npm run build` with Node.js 22 or newer, then serve `dist/` with `python3 -m http.server 8000 --directory dist`. The site base URL is in `site.config.json`.
+
+See the [search visibility and deployment guide](guides/search-visibility.md) for the Pages settings change, Google and Bing verification, and domain migration.

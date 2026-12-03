@@ -20,6 +20,16 @@ content:
   type: file
   path: content/school.json
   fields:
+  - name: search_description
+    label: Search description / සෙවුම් විස්තරය
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: text
+    - name: si
+      label: සිංහල
+      type: text
   - name: intro
     label: Homepage introduction
     type: object

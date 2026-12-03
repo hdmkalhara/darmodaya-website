@@ -14,28 +14,31 @@ const count = document.querySelector("#photo-count");
 
 const labels = {
   en: {
-    language: "Read in Sinhala", navigation: "Main navigation", filters: "Filter photos",
+    language: "සිංහල: Read in Sinhala", navigation: "Main navigation", filters: "Filter photos",
     shortcuts: "School information", close: "Close photo", previous: "Previous photo", next: "Next photo",
     count: (current, total) => `${current} / ${total}`,
     status: (total) => `${total} ${total === 1 ? "photo" : "photos"} shown`
   },
   si: {
-    language: "ඉංග්‍රීසියෙන් කියවන්න", navigation: "ප්‍රධාන මෙනුව", filters: "ඡායාරූප වෙන්කර බලන්න",
+    language: "English: ඉංග්‍රීසියෙන් කියවන්න", navigation: "ප්‍රධාන මෙනුව", filters: "ඡායාරූප වෙන්කර බලන්න",
     shortcuts: "පාසල් තොරතුරු", close: "ඡායාරූපය වසන්න", previous: "පෙර ඡායාරූපය", next: "ඊළඟ ඡායාරූපය",
     count: (current, total) => `${total}න් ${current}`,
     status: (total) => `ඡායාරූප ${total}ක් පෙන්වයි`
   }
 };
 
-for (const image of document.querySelectorAll("[data-alt-si]")) image.dataset.altEn = image.alt;
+for (const image of document.querySelectorAll("[data-alt-si]")) image.dataset.altEn ??= image.alt;
 
 let photoIndex = 0;
 let opener;
-let language = "en";
-try {
-  if (localStorage.getItem("darmodaya-language") === "si") language = "si";
-} catch {
-  // The current page still supports switching when browser storage is disabled.
+const separateLanguagePages = languageButton.matches("a");
+let language = root.lang === "si" ? "si" : "en";
+if (!separateLanguagePages) {
+  try {
+    if (localStorage.getItem("darmodaya-language") === "si") language = "si";
+  } catch {
+    // The current page still supports switching when browser storage is disabled.
+  }
 }
 
 function setLanguage(value) {
@@ -83,14 +86,20 @@ function showPhoto(index) {
 root.classList.add("js");
 setLanguage(language);
 languageButton.hidden = false;
-languageButton.addEventListener("click", () => {
-  setLanguage(language === "en" ? "si" : "en");
-  if (status.textContent) status.textContent = labels[language].status(visiblePhotos().length);
+languageButton.addEventListener("click", (event) => {
+  if (separateLanguagePages && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
+  const next = language === "en" ? "si" : "en";
   try {
-    localStorage.setItem("darmodaya-language", language);
+    localStorage.setItem("darmodaya-language", next);
   } catch {
-    // The new language applies to the current page.
+    // Navigation still works when browser storage is disabled.
   }
+  if (separateLanguagePages) {
+    if (location.hash) languageButton.hash = location.hash;
+    return;
+  }
+  setLanguage(next);
+  if (status.textContent) status.textContent = labels[language].status(visiblePhotos().length);
 });
 
 updateMenu();
@@ -135,6 +144,9 @@ filterBar.addEventListener("click", (event) => {
 gallery.addEventListener("change", (event) => {
   if (event.target.id !== "album-filter") return;
   selectedAlbum = event.target.value;
+  for (const preview of gallery.querySelectorAll("[data-album-preview]")) {
+    preview.hidden = preview.dataset.albumPreview !== selectedAlbum;
+  }
   filterGallery();
 });
 gallery.addEventListener("content-updated", () => {
@@ -165,3 +177,7 @@ if (typeof lightbox.showModal === "function") {
   });
   lightbox.addEventListener("close", () => opener?.focus());
 }
+
+document.addEventListener("error", (event) => {
+  if (event.target instanceof HTMLImageElement) event.target.classList.add("image-unavailable");
+}, true);
