@@ -50,7 +50,7 @@
     },
     {
       "title": {
-        "en": "Launching Soon"
+        "en": "Launching soon"
       },
       "kind": "notice",
       "body": {
@@ -58,9 +58,9 @@
       },
       "publication": "2026-12-03",
       "reference_contact": false,
-      "priority": "normal",
+      "priority": "high",
       "featured": true,
-      "status": "hidden"
+      "status": "published"
     }
   ]
 }
