@@ -6,8 +6,12 @@
       },
       "kind": "notice",
       "body": {
-        "en": "<p>The official website will be launched soon</p>",
+        "en": "<p>Upcoming dates will be posted here once confirmed. Call the school to ask about the next class or programme.</p>",
         "si": "<p></p>"
+      },
+      "category": {
+        "en": "School calendar",
+        "si": "පාසල් දින දර්ශනය"
       },
       "link": "tel:+94342264140",
       "link_label": {
@@ -43,6 +47,27 @@
       "priority": "normal",
       "featured": false,
       "status": "published"
+    },
+    {
+      "kind": "notice",
+      "reference_contact": false,
+      "priority": "normal",
+      "featured": false,
+      "status": "hidden"
+    },
+    {
+      "title": {
+        "en": "Launching Soon"
+      },
+      "kind": "notice",
+      "body": {
+        "en": "<p>The official website will be launched soon</p>"
+      },
+      "publication": "2026-12-03",
+      "reference_contact": false,
+      "priority": "normal",
+      "featured": true,
+      "status": "hidden"
     }
   ]
 }
