@@ -49,13 +49,6 @@
       "status": "published"
     },
     {
-      "kind": "notice",
-      "reference_contact": false,
-      "priority": "normal",
-      "featured": false,
-      "status": "hidden"
-    },
-    {
       "title": {
         "en": "Launching Soon"
       },
